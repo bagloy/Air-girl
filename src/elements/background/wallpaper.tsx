@@ -1,0 +1,52 @@
+import { useEffect, useRef } from "react"
+import wallapaper_image from "../../../public/theme.png"
+import { useCanvas } from "../../globalContext/canvas"
+
+type WallpaperRef = {
+    draw_sprite: () => void,
+    moving: (deltatime: number) => void
+}
+
+const Wallpaper = ({ wallpaper_data }: { wallpaper_data: React.MutableRefObject<WallpaperRef> }) => {
+    const wallpaper = useRef<HTMLImageElement | null>(null)
+    const scroll_x = useRef(0)
+    const cvs = useCanvas().value
+    const speed = 100
+
+    useEffect(() => {
+        const image = new Image()
+
+        image.onload = () => {
+            wallpaper.current = image
+        }
+
+        image.onerror = () => {
+            console.warn("Failed to load theme image")
+        }
+
+        image.src = wallapaper_image
+    }, [])
+
+    useEffect(() => {
+        if (!cvs) return;
+
+        wallpaper_data.current.moving = (deltatime) => {
+            scroll_x.current -= speed * deltatime
+
+            if (scroll_x.current <= -cvs.canvas.width) {
+                scroll_x.current = 0
+            }
+        }
+
+        wallpaper_data.current.draw_sprite = () => {
+            if (!wallpaper.current) return;
+
+            cvs.drawImage(wallpaper.current as HTMLImageElement, scroll_x.current, 0, cvs.canvas.width, cvs.canvas.height)
+            cvs.drawImage(wallpaper.current as HTMLImageElement, scroll_x.current+cvs.canvas.width, 0, cvs.canvas.width, cvs.canvas.height)
+        }
+    }, [cvs])
+
+    return null
+}
+
+export default Wallpaper
