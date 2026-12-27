@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import wallapaper_image from "../../../public/theme.png"
+import wallapaper_image from "/theme.png"
 import { useCanvas } from "../../globalContext/canvas"
 
 type WallpaperRef = {
