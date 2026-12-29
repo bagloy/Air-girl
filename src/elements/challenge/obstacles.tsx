@@ -6,6 +6,7 @@ import traffic_cone from "/traffic cone.png"
 import { useCollision } from "../../globalContext/collision"
 import { useGameOver } from "../../globalContext/gameover"
 import { useObstaclesOrder } from "../../globalContext/obstaclesOrder"
+import INDEX_SPRITE from "./INDEX_SPRITE"
 
 type ObstaclesRef = {
 	moving: (deltatime: number) => void,
@@ -19,38 +20,6 @@ type ObstaclesRef = {
 		height: number
 	}
 }
-
-type INDEXSPRITE = {
-	name: string,
-	width: number,
-	height: number,
-	real_width: number,
-	real_height: number
-}
-
-const INDEX_SPRITE: INDEXSPRITE[] = [
-	{
-		name: "traffic cone",
-		width: 50,
-		height: 53,
-		real_width: 0.55,
-		real_height: 0.65 
-	},
-	{
-		name: "rock",
-		width: 60,
-		height: 75,
-		real_width: 0.70,
-		real_height: 0.75 
-	},
-	{
-		name: "car",
-		width: 120,
-		height: 50,
-		real_width: 0.85,
-		real_height: 0.75 
-	}
-]
 
 const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<ObstaclesRef> }) => {
 	const OBSTACLES = useRef<Record<string, HTMLImageElement>>({})
