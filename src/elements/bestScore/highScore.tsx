@@ -13,7 +13,7 @@ const BestScore = () => {
 		}, 1000)
 
 		return () => clearInterval(check_best_score)
-	}, [localStorage.getItem("bestScore")])
+	}, [])
 
 	return (
 		<p
