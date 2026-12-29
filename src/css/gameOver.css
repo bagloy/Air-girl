@@ -10,6 +10,13 @@
     height: 10%;
 
     background: #FF7A00;
-
     border-radius: 6px;
+    box-shadow: 2px 4px 3px black;
+    border: 3px solid black;
+}
+
+.gameover:active {
+    background: purple;
+    border: 7px solid black;
+    transition: all 100ms;
 }
