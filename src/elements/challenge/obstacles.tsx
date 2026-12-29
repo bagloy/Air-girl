@@ -4,6 +4,8 @@ import car from "/car 1.png"
 import rock from "/rock.png"
 import traffic_cone from "/traffic cone.png"
 import { useCollision } from "../../globalContext/collision"
+import { useGameOver } from "../../globalContext/gameover"
+import { useObstaclesOrder } from "../../globalContext/obstaclesOrder"
 
 type ObstaclesRef = {
 	moving: (deltatime: number) => void,
@@ -16,13 +18,6 @@ type ObstaclesRef = {
 		width: number,
 		height: number
 	}
-}
-
-type ObstaclesOrder = {
-	image: HTMLImageElement | null,
-	x: number,
-	y: number,
-	name: string
 }
 
 type INDEXSPRITE = {
@@ -59,12 +54,13 @@ const INDEX_SPRITE: INDEXSPRITE[] = [
 
 const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<ObstaclesRef> }) => {
 	const OBSTACLES = useRef<Record<string, HTMLImageElement>>({})
-	const obstacles_order = useRef<ObstaclesOrder[]>([ ])
+	const obstacles_order = useObstaclesOrder()
 	const cvs = useCanvas().value
 	const level = useRef(0)
 	const max_level = INDEX_SPRITE.length - 1
 	const speed = 450
 	const collision = useCollision()
+	const gameover = useGameOver()
 
 	useEffect(() => {
 		load_sprites()
@@ -118,7 +114,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		const sprite = random_sprite()
 		const image = OBSTACLES.current[sprite.name]
 
-		if (!cvs || !image) return;
+		if (!cvs || !image || !obstacles_order) return;
 		
 		let default_x = cvs.canvas.width + sprite.width
 
@@ -141,7 +137,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const moving = (deltatime: number) => {
-		if (!cvs) return;
+		if (!cvs || !obstacles_order) return;
 
 		obstacles_order.current = obstacles_order.current.filter((obstacle) => {
 			obstacle.x -= deltatime * speed * (level.current * 0.3 + 1)
@@ -171,11 +167,17 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 			(player.width * 0.40) + player.x >= obstacle_x &&
 			(obstacle.height * obstacle.real_height) + obstacle_y >= player.y &&
 			(obstacle.width * obstacle.real_width) + obstacle_x >= player.x
-		)	collision.setValue(true)
+		) {
+			collision.setValue(true)
+
+			setTimeout(() => {
+				gameover.setActive(true)
+			}, 100)
+		}
 	}
 
 	const draw_sprite = () => {
-		if (!cvs) return;
+		if (!cvs || !obstacles_order) return;
 
 		obstacles_order.current.forEach((obstacle) => {
 			if (!obstacle.image) return;
