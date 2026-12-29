@@ -3,41 +3,57 @@ import { useCanvas } from "../../globalContext/canvas"
 import car from "/car 1.png"
 import rock from "/rock.png"
 import traffic_cone from "/traffic cone.png"
+import { useCollision } from "../../globalContext/collision"
 
 type ObstaclesRef = {
 	moving: (deltatime: number) => void,
 	generate_obstacle: () => void,
 	draw_sprite: () => void,
-	unluck_sprite: () => void
+	unluck_sprite: () => void,
+	player: {
+		x: number,
+		y: number,
+		width: number,
+		height: number
+	}
 }
 
 type ObstaclesOrder = {
 	image: HTMLImageElement | null,
 	x: number,
+	y: number,
 	name: string
 }
 
 type INDEXSPRITE = {
 	name: string,
 	width: number,
-	height: number
+	height: number,
+	real_width: number,
+	real_height: number
 }
 
 const INDEX_SPRITE: INDEXSPRITE[] = [
 	{
 		name: "traffic cone",
 		width: 50,
-		height: 53
+		height: 53,
+		real_width: 0.55,
+		real_height: 0.65 
 	},
 	{
 		name: "rock",
 		width: 60,
-		height: 75
+		height: 75,
+		real_width: 0.70,
+		real_height: 0.75 
 	},
 	{
 		name: "car",
 		width: 120,
-		height: 50
+		height: 50,
+		real_width: 0.85,
+		real_height: 0.75 
 	}
 ]
 
@@ -48,6 +64,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	const level = useRef(0)
 	const max_level = INDEX_SPRITE.length - 1
 	const speed = 450
+	const collision = useCollision()
 
 	useEffect(() => {
 		load_sprites()
@@ -119,6 +136,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 			name: sprite.name,
 			x: default_x,
 			image: OBSTACLES.current[sprite.name],
+			y: Math.round(cvs.canvas.height - sprite.height + 2)
 		})
 	}
 
@@ -128,6 +146,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		obstacles_order.current = obstacles_order.current.filter((obstacle) => {
 			obstacle.x -= deltatime * speed * (level.current * 0.3 + 1)
 
+			check_collision(obstacle.x, obstacle.y, obstacle.name)
+
 			if (obstacle.x >= -cvs.canvas.width) return obstacle
 		})
 	}
@@ -136,6 +156,22 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		if (level.current === max_level) return;
 
 		level.current++
+	}
+
+	const check_collision = (obstacle_x: number, obstacle_y: number, obstacle_name: string) => {
+		if (!cvs) return;
+
+		const obstacle = INDEX_SPRITE.find((sprite) => sprite.name === obstacle_name)
+
+		if (obstacle === undefined) return;
+
+		const player = obstacles_data.current.player
+		
+		if ((player.height * 0.65) + player.y >= obstacle_y &&
+			(player.width * 0.40) + player.x >= obstacle_x &&
+			(obstacle.height * obstacle.real_height) + obstacle_y >= player.y &&
+			(obstacle.width * obstacle.real_width) + obstacle_x >= player.x
+		)	collision.setValue(true)
 	}
 
 	const draw_sprite = () => {
@@ -148,7 +184,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 
 			if (!obstacle_data) return;
 
-			cvs.drawImage(obstacle.image, obstacle.x, Math.round(cvs.canvas.height - obstacle_data.height + 2), obstacle_data.width,  obstacle_data.height)
+			cvs.drawImage(obstacle.image, obstacle.x, obstacle.y, obstacle_data.width,  obstacle_data.height)
 		})
 	}
 
