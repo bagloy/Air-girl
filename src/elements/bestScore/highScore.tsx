@@ -1,26 +1,25 @@
-import { useRecord } from "../../globalContext/record"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import "../../css/bestScore.css"
 
 const BestScore = () => {
-	const record = useRecord()
+	const [score, setScore] = useState(0) 
 
 	useEffect(() => {
 		let LS = localStorage.getItem("bestScore")
 
-		let setNewValue = setInterval(() => {
+		const check_best_score = setInterval(() => {
 			if (LS != undefined)
-				record.setValue(JSON.parse(LS))
+				setScore(Number(JSON.parse(LS)))
 		}, 1000)
 
-		return () => clearInterval(setNewValue)
+		return () => clearInterval(check_best_score)
 	}, [localStorage.getItem("bestScore")])
 
 	return (
 		<p
 			id="bestScore"
 			translate="no">
-			bestScore: {record.value}
+			bestScore: {score}
 		</p>
 	)
 }
