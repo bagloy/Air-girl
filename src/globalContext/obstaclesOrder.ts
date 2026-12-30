@@ -4,7 +4,9 @@ export type ObstaclesOrder = {
 	image: HTMLImageElement | null,
 	x: number,
 	y: number,
-	name: string
+	name: string,
+	width: number,
+	height: number
 }
 
 const CreateObstaclesOrder = createContext<React.MutableRefObject<ObstaclesOrder[]> | null>(null)

@@ -94,11 +94,15 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 			default_x = Math.max(default_x, last_item.x + last_obstacle.width + minimum_gap)
 		}
 
+		const height = sprite.width + (cvs.canvas.width * 0.016)
+
 		obstacles_order.current.push({
 			name: sprite.name,
 			x: default_x,
 			image: OBSTACLES.current[sprite.name],
-			y: Math.round(cvs.canvas.height - sprite.height + 2)
+			width: sprite.width + (cvs.canvas.width * 0.016),
+			height: height,
+			y: Math.round(cvs.canvas.height - height + 2)
 		})
 	}
 
@@ -108,7 +112,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		obstacles_order.current = obstacles_order.current.filter((obstacle) => {
 			obstacle.x -= deltatime * speed * (level.current * 0.3 + 1)
 
-			check_collision(obstacle.x, obstacle.y, obstacle.name)
+			check_collision(obstacle.x, obstacle.y, obstacle.name, obstacle.width, obstacle.height)
 
 			if (obstacle.x >= -cvs.canvas.width) return obstacle
 		})
@@ -125,7 +129,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		level.current+=0.15
 	}
 
-	const check_collision = (obstacle_x: number, obstacle_y: number, obstacle_name: string) => {
+	const check_collision = (obstacle_x: number, obstacle_y: number, obstacle_name: string, obstacle_width: number, obstacle_height: number) => {
 		if (!cvs || !level) return;
 
 		const obstacle = INDEX_SPRITE.find((sprite) => sprite.name === obstacle_name)
@@ -136,8 +140,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		
 		if ((player.height * 0.65) + player.y >= obstacle_y &&
 			(player.width * 0.40) + player.x >= obstacle_x &&
-			(obstacle.height * obstacle.real_height) + obstacle_y >= player.y &&
-			(obstacle.width * obstacle.real_width) + obstacle_x >= player.x
+			(obstacle_height * obstacle.real_height) + obstacle_y >= player.y &&
+			(obstacle_width * obstacle.real_width) + obstacle_x >= player.x
 		) {
 			collision.setValue(true)
 			level.current = 0
@@ -154,11 +158,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		obstacles_order.current.forEach((obstacle) => {
 			if (!obstacle.image) return;
 
-			const obstacle_data = INDEX_SPRITE.find((sprite) => sprite.name === obstacle.name)
-
-			if (!obstacle_data) return;
-
-			cvs.drawImage(obstacle.image, obstacle.x, obstacle.y, obstacle_data.width,  obstacle_data.height)
+			cvs.drawImage(obstacle.image, obstacle.x, obstacle.y, obstacle.width,  obstacle.height)
 		})
 	}
 
