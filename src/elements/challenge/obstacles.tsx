@@ -118,8 +118,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	const unlock_sprite = () => {
 		if (!level) return;
 
-		if (level.current >= max_level) {
-			level.current = max_level
+		if (level.current >= max_level+0.4) {
+			level.current = max_level+0.4
 			return
 		}
 
