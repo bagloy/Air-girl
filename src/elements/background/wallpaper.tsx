@@ -3,13 +3,15 @@ import wallapaper_image from "/theme.png"
 import { useCanvas } from "../../globalContext/canvas"
 import { useLoading } from "../../globalContext/loading"
 import { WallpaperRef } from "../../globalContext/wallpaperRef"
+import { useLevel } from "../../globalContext/level"
 
 const Wallpaper = ({ wallpaper_data }: { wallpaper_data: React.MutableRefObject<WallpaperRef> }) => {
     const wallpaper = useRef<HTMLImageElement | null>(null)
     const scroll_x = useRef(0)
     const cvs = useCanvas().value
-    const speed = 100
+    const speed = 210
     const loading = useLoading()
+    const level = useLevel()
 
     useEffect(() => {
         const image = new Image()
@@ -27,10 +29,10 @@ const Wallpaper = ({ wallpaper_data }: { wallpaper_data: React.MutableRefObject<
     }, [])
 
     useEffect(() => {
-        if (!cvs) return;
+        if (!cvs || !level) return;
 
         wallpaper_data.current.moving = (deltatime) => {
-            scroll_x.current -= speed * deltatime
+            scroll_x.current -= speed * deltatime * (level.current * 1 + 1)
 
             if (scroll_x.current <= -cvs.canvas.width) {
                 scroll_x.current = 0
