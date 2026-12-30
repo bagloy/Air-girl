@@ -26,12 +26,10 @@ const Wallpaper = ({ wallpaper_data }: { wallpaper_data: React.MutableRefObject<
         }
 
         image.src = wallapaper_image
-    }, [])
-
-    useEffect(() => {
-        if (!cvs || !level) return;
 
         wallpaper_data.current.moving = (deltatime) => {
+            if (!cvs || !level) return;
+            
             scroll_x.current -= speed * deltatime * (level.current * 1 + 1)
 
             if (scroll_x.current <= -cvs.canvas.width) {
@@ -40,12 +38,12 @@ const Wallpaper = ({ wallpaper_data }: { wallpaper_data: React.MutableRefObject<
         }
 
         wallpaper_data.current.draw_sprite = () => {
-            if (!wallpaper.current) return;
+            if (!cvs || !wallpaper) return;
 
             cvs.drawImage(wallpaper.current as HTMLImageElement, scroll_x.current, 0, cvs.canvas.width, cvs.canvas.height)
             cvs.drawImage(wallpaper.current as HTMLImageElement, scroll_x.current+cvs.canvas.width, 0, cvs.canvas.width, cvs.canvas.height)
         }
-    }, [cvs])
+    }, [])
 
     return null
 }

@@ -24,14 +24,11 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 
 	useEffect(() => {
 		load_sprites()
-	}, [])
-
-	useEffect(() => {
 		obstacles_data.current.draw_sprite = draw_sprite
-		obstacles_data.current.moving = (deltatime) => moving(deltatime) 
+		obstacles_data.current.moving = moving
 		obstacles_data.current.generate_obstacle = generate_obstacle
 		obstacles_data.current.unlock_sprite = unlock_sprite
-	}, [cvs])
+	}, [])
 
 	const load_sprites = async () => {
 		const preload_obstacles = [traffic_cone, rock, car]
