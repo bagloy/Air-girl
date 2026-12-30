@@ -75,8 +75,6 @@ const GameLogic = () => {
         cvs.canvas.addEventListener("click", cvs_click)
         window.addEventListener("keyup", windows_key)
 
-        console.log("lasttimestamp:",lasttimestamp.current)
-
         const gameLoop = (timestamp: number) => {
             if (!lasttimestamp.current) lasttimestamp.current = timestamp;
 
