@@ -1,26 +1,39 @@
-import { useRecord } from "../../globalContext/record"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import "../../css/bestScore.css"
 
 const BestScore = () => {
-	const record = useRecord()
+	const [score, setScore] = useState<number>((() => {
+		try {
+			let LS = localStorage.getItem("bestScore")
+
+			return LS !== null ? Number(JSON.parse(LS)) : 0
+		} catch (err) {
+			return 0
+		}
+	})()) 
 
 	useEffect(() => {
-		let LS = localStorage.getItem("bestScore")
+		const check_best_score_timer = setInterval(check_best_score, 1000)
 
-		let setNewValue = setInterval(() => {
-			if (LS != undefined)
-				record.setValue(JSON.parse(LS))
-		}, 1000)
+		return () => clearInterval(check_best_score_timer)
+	}, [])
 
-		return () => clearInterval(setNewValue)
-	}, [localStorage.getItem("bestScore")])
+	const check_best_score = () => {
+		try {
+			let LS = localStorage.getItem("bestScore")
+
+			if (LS != undefined) setScore(Number(JSON.parse(LS)))
+		} catch (err) {
+			console.warn("Unexpected error appear while was trying check best score, reason:", err)
+			return 0
+		}
+	}
 
 	return (
 		<p
 			id="bestScore"
-			translate="no">
-			bestScore: {record.value}
+			>
+			best score: {score}
 		</p>
 	)
 }

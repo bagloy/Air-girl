@@ -1,28 +1,30 @@
-import { usePermision } from "../../globalContext/permision"
+import { useCollision } from "../../globalContext/collision"
+import { useLoading } from "../../globalContext/loading"
 import { useScore } from "../../globalContext/score"
-import { useStart } from "../../globalContext/start"
 import { usePause } from "../../globalContext/pause"
 import { useEffect } from "react"
 import "../../css/score.css"
 
 const Score = () => {
-    let score = useScore()
-    let start = useStart()
-    let pause = usePause()
-    let permision = usePermision()
+    const collsion = useCollision().value
+    const loading = useLoading()
+    const score = useScore()
+    const pause = usePause()
 
     useEffect(() => {
-        if (!start.canStart) return;
-        if (pause.active) return;
+        if (pause.active || 
+            collsion ||
+            loading.player ||
+            loading.obstacles ||
+            loading.wallpaper
+        ) return;
         
         let time = setTimeout(() => {
             score.setPits(++score.pits)
-            
-            if (score.pits >= 6 && score.pits % 1 == 0) permision.setCreate(true)  
         }, 1000 * 1.5)
 
         return () => clearTimeout(time)
-    }, [score.pits, pause.active])
+    }, [score.pits, pause.active, collsion, loading])
 
     return (
         <p id="score" translate="no">Score: {
