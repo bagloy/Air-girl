@@ -42,6 +42,10 @@ const GameLogic = () => {
     const pause = usePause()
     const collision = useCollision().value
     const loading = useLoading()
+    const player_animation = useRef(0)
+    const generate_obstacle_time = useRef(0)
+    const unlock_obstacle_sprite_time = useRef(0)
+    const lasttimestamp = useRef(0)
 
     useEffect(() => {
         if (!cvs || 
@@ -51,10 +55,6 @@ const GameLogic = () => {
             loading.wallpaper
         ) return
 
-        let player_animation = 0
-        let generate_obstacle_time = 0
-        let unlock_obstacle_sprite_time = 0
-        let lasttimestamp = 0
         let frames = 0
 
         if (collision) player.current.sprite = "fall 1"
@@ -71,9 +71,9 @@ const GameLogic = () => {
         window.addEventListener("keyup", windows_key)
 
         const gameLoop = (timestamp: number) => {
-            if (!lasttimestamp) lasttimestamp = timestamp;
+            if (!lasttimestamp.current) lasttimestamp.current = timestamp;
 
-            const dt = (timestamp - lasttimestamp) / 1000
+            const dt = (timestamp - lasttimestamp.current) / 1000
 
             if (dt > 1.5) {
                 pause.setActive(true)
@@ -81,7 +81,7 @@ const GameLogic = () => {
             }
 
             const deltatime = Math.min(dt, 0.06)
-            lasttimestamp = timestamp
+            lasttimestamp.current = timestamp
 
             obstacles.current.player = {
                 x: player.current.x,
@@ -93,10 +93,10 @@ const GameLogic = () => {
             cvs.clearRect(0, 0, cvs.canvas.width, cvs.canvas.height)
 
             if (!collision) {
-                generate_obstacle_time += deltatime
+                generate_obstacle_time.current += deltatime
 
-                if (generate_obstacle_time >= 1.3) {
-                    generate_obstacle_time = 0
+                if (generate_obstacle_time.current >= 1.3) {
+                    generate_obstacle_time.current = 0
 
                     obstacles.current.generate_obstacle()
                 }
@@ -105,19 +105,19 @@ const GameLogic = () => {
                 obstacles.current.moving(deltatime)
                 wallpaper.current.moving(deltatime)
 
-                player_animation += deltatime
+                player_animation.current += deltatime
 
-                if (player_animation >= 0.07) {
-                    player_animation = 0
+                if (player_animation.current >= 0.07) {
+                    player_animation.current = 0
 
                     if (!player.current.isJumping)
                         player.current.running();
                 }
 
-                unlock_obstacle_sprite_time += deltatime
+                unlock_obstacle_sprite_time.current += deltatime
 
-                if (unlock_obstacle_sprite_time >= 50) {
-                    unlock_obstacle_sprite_time = 0
+                if (unlock_obstacle_sprite_time.current >= 50) {
+                    unlock_obstacle_sprite_time.current = 0
 
                     obstacles.current.unlock_sprite()
                 }
