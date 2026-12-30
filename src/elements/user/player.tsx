@@ -24,7 +24,7 @@ const Player = ({ player_data }: { player_data: React.MutableRefObject<PlayerRef
 	useEffect(() => {
 		if (!cvs || !isScaled) return;
 
-		player_data.current.size = 100
+		player_data.current.size = 100 + cvs.canvas.height * 0.03
 		player_data.current.x = Math.round(cvs.canvas.width * 0.03)
 		player_data.current.default_y = Math.round(cvs.canvas.height - (player_data.current.size - 4))
 		player_data.current.y = player_data.current.default_y
@@ -91,7 +91,7 @@ const Player = ({ player_data }: { player_data: React.MutableRefObject<PlayerRef
 
 		const velocity_main_value = +100 * deltatime
 
-		velocity.current += (velocity_main_value - (gravity_y * deltatime))
+		velocity.current += (velocity_main_value - (gravity_y * deltatime) * (player_data.current.size * 0.3 + 1))
 
 		player_data.current.y += velocity.current
 
