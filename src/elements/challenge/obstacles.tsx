@@ -130,6 +130,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 			(obstacle.width * obstacle.real_width) + obstacle_x >= player.x
 		) {
 			collision.setValue(true)
+			level.current = 0
 
 			setTimeout(() => {
 				gameover.setActive(true)
