@@ -2,9 +2,11 @@ import { useGameOver } from "../../globalContext/gameover"
 import { useScore } from "../../globalContext/score"
 import { useCollision } from "../../globalContext/collision"
 import { useObstaclesOrder } from "../../globalContext/obstaclesOrder"
+import { usePause } from "../../globalContext/pause"
 import "../../css/gameOver.css"
 
 const GameOver = () => {
+	const pause = usePause()
 	const score = useScore()
 	const gameover = useGameOver()
 	const collision = useCollision()
@@ -28,6 +30,7 @@ const GameOver = () => {
 		collision.setValue(false)
 		gameover.setActive(false)
 		if (obstacles_order) obstacles_order.current = []
+		if (pause.active) pause.setActive(false)
 	}
 
 	return (

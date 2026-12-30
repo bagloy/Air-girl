@@ -7,6 +7,8 @@ const Halt = () => {
 	let pause = usePause()
 	let gameover = useGameOver()
 
+	if (gameover.active) return null
+
 	return (<>
 		{!pause.active ?
 			<button
@@ -16,7 +18,6 @@ const Halt = () => {
 				<img src={unpause} alt="unpause" />
 			</button>
 			: 
-			!gameover.active ?
 			<p
 				id="pause"
 				onClick={() => {return pause.setActive(false)}}
@@ -24,8 +25,6 @@ const Halt = () => {
 			>
 				Pause
 			</p>
-			:
-			undefined
 		}
 	</>)
 }
