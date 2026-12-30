@@ -2,11 +2,7 @@ import { useEffect, useRef } from "react"
 import wallapaper_image from "/theme.png"
 import { useCanvas } from "../../globalContext/canvas"
 import { useLoading } from "../../globalContext/loading"
-
-type WallpaperRef = {
-    draw_sprite: () => void,
-    moving: (deltatime: number) => void
-}
+import { WallpaperRef } from "../../globalContext/wallpaperRef"
 
 const Wallpaper = ({ wallpaper_data }: { wallpaper_data: React.MutableRefObject<WallpaperRef> }) => {
     const wallpaper = useRef<HTMLImageElement | null>(null)
