@@ -30,7 +30,7 @@ const GameLogic = () => {
         moving: () => { },
         draw_sprite: () => { },
         generate_obstacle: () => { },
-        unluck_sprite: () => { },
+        unlock_sprite: () => { },
         player: {
             y: 0,
             x: 0,
@@ -119,7 +119,7 @@ const GameLogic = () => {
                 if (unlock_obstacle_sprite_time >= 50) {
                     unlock_obstacle_sprite_time = 0
 
-                    obstacles.current.unluck_sprite()
+                    obstacles.current.unlock_sprite()
                 }
             }
 

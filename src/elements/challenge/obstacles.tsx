@@ -29,7 +29,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 		obstacles_data.current.draw_sprite = draw_sprite
 		obstacles_data.current.moving = (deltatime) => moving(deltatime) 
 		obstacles_data.current.generate_obstacle = generate_obstacle
-		obstacles_data.current.unluck_sprite = unlock_sprite
+		obstacles_data.current.unlock_sprite = unlock_sprite
 	}, [cvs])
 
 	const load_sprites = async () => {
