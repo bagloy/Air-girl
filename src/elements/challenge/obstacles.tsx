@@ -8,19 +8,7 @@ import { useGameOver } from "../../globalContext/gameover"
 import { useObstaclesOrder } from "../../globalContext/obstaclesOrder"
 import INDEX_SPRITE from "./INDEX_SPRITE"
 import { useLoading } from "../../globalContext/loading"
-
-type ObstaclesRef = {
-	moving: (deltatime: number) => void,
-	generate_obstacle: () => void,
-	draw_sprite: () => void,
-	unluck_sprite: () => void,
-	player: {
-		x: number,
-		y: number,
-		width: number,
-		height: number
-	}
-}
+import { ObstaclesRef } from "../../globalContext/obstaclesRef"
 
 const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<ObstaclesRef> }) => {
 	const OBSTACLES = useRef<Record<string, HTMLImageElement>>({})
