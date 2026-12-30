@@ -3,15 +3,16 @@ import { useCanvas } from "../../globalContext/canvas"
 import playerSprite from "./playerSprite"
 import { useIsScaled } from "../../globalContext/isScaled"
 import { PlayerRef } from "../../globalContext/playerRef"
+import { useLoading } from "../../globalContext/loading"
 
 const Player = ({ player_data }: { player_data: React.MutableRefObject<PlayerRef> }) => {
 	const cvs = useCanvas().value
 	const sprites_image = useRef<Record<string, HTMLImageElement>>({})
-	const [images_loaded, setImages_loaded] = useState(false)
 	const isScaled = useIsScaled().value
 	const max_velocity = -20
 	const velocity = useRef(max_velocity)
 	const gravity_y = 0.2
+	const loading = useLoading() 
 
 	useEffect(() => {
 		load_sprites()
@@ -32,7 +33,7 @@ const Player = ({ player_data }: { player_data: React.MutableRefObject<PlayerRef
 	const load_sprites = async () => {
 		const preload_sprites = ["stop", "run 1", "run 2", "fall 1", "fall 2", "jump 1", "jump 2"]
 
-		if (images_loaded) return;
+		if (!loading.player) return;
 
 		try {
 			const preloaded_sprites = await Promise.all(
@@ -57,7 +58,7 @@ const Player = ({ player_data }: { player_data: React.MutableRefObject<PlayerRef
 
 			sprites_image.current = Object.fromEntries(preloaded_sprites)
 
-			if (preloaded_sprites.length === preload_sprites.length) setImages_loaded(true)
+			if (preloaded_sprites.length === preload_sprites.length) loading.setPlayer(false)
 		} catch (err) {
 			console.warn("Unexpected error", err)
 		}

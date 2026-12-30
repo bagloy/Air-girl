@@ -7,6 +7,7 @@ import { useCollision } from "../../globalContext/collision"
 import { useGameOver } from "../../globalContext/gameover"
 import { useObstaclesOrder } from "../../globalContext/obstaclesOrder"
 import INDEX_SPRITE from "./INDEX_SPRITE"
+import { useLoading } from "../../globalContext/loading"
 
 type ObstaclesRef = {
 	moving: (deltatime: number) => void,
@@ -30,6 +31,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	const speed = 450
 	const collision = useCollision()
 	const gameover = useGameOver()
+	const loading = useLoading()
 
 	useEffect(() => {
 		load_sprites()
@@ -67,6 +69,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 			)
 
 			OBSTACLES.current = Object.fromEntries(preloaded_obstacles)
+
+			if (preloaded_obstacles.length === preload_obstacles.length) loading.setObstacles(false)
 		} catch (err) {
 			console.warn("Unexpected error", err)
 		}
