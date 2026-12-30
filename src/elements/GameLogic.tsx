@@ -116,7 +116,7 @@ const GameLogic = () => {
 
                 unlock_obstacle_sprite_time.current += deltatime
 
-                if (unlock_obstacle_sprite_time.current >= 50) {
+                if (unlock_obstacle_sprite_time.current >= 10) {
                     unlock_obstacle_sprite_time.current = 0
 
                     obstacles.current.unlock_sprite()

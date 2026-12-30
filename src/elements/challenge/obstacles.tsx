@@ -65,7 +65,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const random_sprite = () => {
-		const random_sprite_index = Math.floor(Math.random() * (INDEX_SPRITE.length - (max_level - level.current)))
+		const random_sprite_index = Math.floor(Math.random() * (INDEX_SPRITE.length - (max_level - Math.round(level.current))))
 		const index_in_sprite = INDEX_SPRITE[random_sprite_index]
 
 		return index_in_sprite
@@ -110,9 +110,12 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const unlock_sprite = () => {
-		if (level.current === max_level) return;
+		if (level.current >= max_level) {
+			level.current = max_level
+			return
+		}
 
-		level.current++
+		level.current+=0.15
 	}
 
 	const check_collision = (obstacle_x: number, obstacle_y: number, obstacle_name: string) => {
