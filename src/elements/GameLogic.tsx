@@ -55,7 +55,10 @@ const GameLogic = () => {
             loading.player ||
             loading.obstacles ||
             loading.wallpaper
-        ) return
+        ) {
+            lasttimestamp.current = 0
+            return
+        }
 
         let frames = 0
 
@@ -71,6 +74,8 @@ const GameLogic = () => {
 
         cvs.canvas.addEventListener("click", cvs_click)
         window.addEventListener("keyup", windows_key)
+
+        console.log("lasttimestamp:",lasttimestamp.current)
 
         const gameLoop = (timestamp: number) => {
             if (!lasttimestamp.current) lasttimestamp.current = timestamp;
