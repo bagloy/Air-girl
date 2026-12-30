@@ -9,12 +9,13 @@ import { useObstaclesOrder } from "../../globalContext/obstaclesOrder"
 import INDEX_SPRITE from "./INDEX_SPRITE"
 import { useLoading } from "../../globalContext/loading"
 import { ObstaclesRef } from "../../globalContext/obstaclesRef"
+import { useLevel } from "../../globalContext/level"
 
 const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<ObstaclesRef> }) => {
 	const OBSTACLES = useRef<Record<string, HTMLImageElement>>({})
 	const obstacles_order = useObstaclesOrder()
 	const cvs = useCanvas().value
-	const level = useRef(0)
+	const level = useLevel()
 	const max_level = INDEX_SPRITE.length - 1
 	const speed = 450
 	const collision = useCollision()
@@ -65,6 +66,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const random_sprite = () => {
+		if (!level) return INDEX_SPRITE[0];
+		
 		const random_sprite_index = Math.floor(Math.random() * (INDEX_SPRITE.length - (max_level - Math.round(level.current))))
 		const index_in_sprite = INDEX_SPRITE[random_sprite_index]
 
@@ -72,6 +75,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const generate_obstacle = () => {
+		if (!level) return;
+
 		const sprite = random_sprite()
 		const image = OBSTACLES.current[sprite.name]
 
@@ -98,7 +103,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const moving = (deltatime: number) => {
-		if (!cvs || !obstacles_order) return;
+		if (!cvs || !obstacles_order || !level) return;
 
 		obstacles_order.current = obstacles_order.current.filter((obstacle) => {
 			obstacle.x -= deltatime * speed * (level.current * 0.3 + 1)
@@ -110,6 +115,8 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const unlock_sprite = () => {
+		if (!level) return;
+
 		if (level.current >= max_level) {
 			level.current = max_level
 			return
@@ -119,7 +126,7 @@ const Obstacles = ({ obstacles_data }: { obstacles_data: React.MutableRefObject<
 	}
 
 	const check_collision = (obstacle_x: number, obstacle_y: number, obstacle_name: string) => {
-		if (!cvs) return;
+		if (!cvs || !level) return;
 
 		const obstacle = INDEX_SPRITE.find((sprite) => sprite.name === obstacle_name)
 

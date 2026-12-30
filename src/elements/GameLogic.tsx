@@ -3,6 +3,7 @@ import { ObstaclesRef } from "../globalContext/obstaclesRef"
 import { useCollision } from "../globalContext/collision"
 import { PlayerRef } from "../globalContext/playerRef"
 import { useLoading } from "../globalContext/loading"
+import { CreateLevel } from "../globalContext/level"
 import { useCanvas } from "../globalContext/canvas"
 import { usePause } from "../globalContext/pause"
 import { useEffect, useRef } from "react"
@@ -46,6 +47,7 @@ const GameLogic = () => {
     const generate_obstacle_time = useRef(0)
     const unlock_obstacle_sprite_time = useRef(0)
     const lasttimestamp = useRef(0)
+    const level = useRef(0)
 
     useEffect(() => {
         if (!cvs || 
@@ -140,9 +142,11 @@ const GameLogic = () => {
     }, [cvs, pause.active, collision, loading])
 
     return <>
-        <Wallpaper wallpaper_data={wallpaper} />
-        <Obstacles obstacles_data={obstacles} />
-        <Player player_data={player} />
+        <CreateLevel.Provider value={level}>
+            <Wallpaper wallpaper_data={wallpaper} />
+            <Obstacles obstacles_data={obstacles} />
+            <Player player_data={player} />
+        </CreateLevel.Provider>
     </>
 }
 
