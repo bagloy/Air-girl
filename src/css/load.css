@@ -1,0 +1,19 @@
+.load {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background: black;
+
+    display: flex;
+    align-items: center;
+}
+
+.message {
+    flex: 1;
+    color: white;
+    align-self: center;
+    font-size: x-large;
+    font-family: 'Jockey One', sans-serif;
+}

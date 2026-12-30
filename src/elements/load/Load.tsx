@@ -1,6 +1,6 @@
 import { useLoading } from "../../globalContext/loading"
 import { useState, useEffect } from "react"
-import "../../css/wait.css"
+import "../../css/load.css"
 
 const Load = () => {
     const [message, setMeassage] = useState<string>("...")
@@ -13,8 +13,8 @@ const Load = () => {
     }, [loading])
     
     return (
-        <div id="divWait" >
-            <h1 id="message" lang="pt-BR">Carregando{message}</h1>
+        <div className="load" >
+            <h1 className="message" lang="pt-BR">Carregando{message}</h1>
         </div>
     )
 }
