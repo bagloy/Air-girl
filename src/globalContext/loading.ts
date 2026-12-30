@@ -1,20 +1,15 @@
-import { createContext,useContext } from "react"
+import { createContext, useContext } from "react"
 
-interface WaitingForTheElement {
-    images: boolean
+type LoadingType = {
+    player: boolean,
+    setPlayer: (load: boolean) => void,
+    wallpaper: boolean,
+    setWallpaper: (load: boolean) => void,
+    obstacles: boolean,
+    setObstacles: (load: boolean) => void
 }
 
-interface Loading {
-    waiting:WaitingForTheElement
-    setWaiting:(WFTE:WaitingForTheElement) => void
-}
+const CreateLoading = createContext({} as LoadingType)
+const useLoading = () => useContext(CreateLoading)
 
-type loading = Loading
-
-export type waitingForTheElement = WaitingForTheElement
-
-let CreateLoading = createContext({} as loading)
-
-let useLoading = () => useContext(CreateLoading)
-
-export { CreateLoading,useLoading }
+export { CreateLoading, useLoading }
